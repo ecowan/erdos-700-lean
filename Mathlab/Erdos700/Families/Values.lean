@@ -1,10 +1,14 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ.Values
-import Mathlab.Erdos700.Families.Kummer3
-import Mathlab.Erdos700.Families.DigitSum3Mul
-import Mathlab.Erdos700.Families.DigitSum3Even
-import Mathlab.Erdos700.Families.DigitSum3EqTwo
-import Mathlab.Erdos700.Families.GcdThreePow
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.EightQ.Values
+public import Mathlab.Erdos700.Families.Kummer3
+public import Mathlab.Erdos700.Families.DigitSum3Mul
+public import Mathlab.Erdos700.Families.DigitSum3Even
+public import Mathlab.Erdos700.Families.DigitSum3EqTwo
+public import Mathlab.Erdos700.Families.GcdThreePow
+
+@[expose] public section
 
 /-!
 # The values `gcd(9q, C(9q,k))`

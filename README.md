@@ -8,14 +8,27 @@ Let $f(n) = \min_{1 < k \le n/2} \gcd\left(n, \binom{n}{k}\right)$. Every result
 with $q > d$ a prime, the composite $n$ with $P(n)^2 > n$, where $P(n)$ is the largest prime
 factor.
 
-The repository pins **Lean v4.34.1 and Mathlib v4.34.1**, the same pair as formal-conjectures.
-`f` is copied verbatim from upstream, so every statement below can be pasted into upstream's
-file unchanged.
+The repository pins **Lean v4.37.0 and Mathlib v4.37.0**. formal-conjectures is on
+Lean and Mathlib v4.34.1; the statement text here is identical to the text there, and `f` is
+copied verbatim from upstream, so every statement below can be pasted into upstream's file
+unchanged. The newer toolchain is for submission to the [Palomar registry](https://github.com/PalomarRegistry),
+which needs Lean v4.35.0-rc2 or later. Every `.lean` file uses Lean's module system.
+
+## Palomar submission
+
+* `Challenge.lean` imports only Mathlib. It defines `Erdos700.f` and states, with `sorry`, the six
+  theorems of the first table below, under the names `Erdos700.erdos_700.variants.*`.
+* `Solution.lean` restates `f` verbatim and proves the same six theorems from
+  `Mathlab/Erdos700/Upstream.lean`. Since `f` has a body in the Challenge, `comparator.json`
+  lists no `definition_names`; Comparator checks that the Solution's `f` is identical.
+* `comparator.json` selects the six theorems. `formalization.yaml` is the metadata.
+* The proof development is the `Mathlab` library, which only the Solution imports.
 
 ## Statements
 
-All are in `Mathlab/Erdos700/Upstream.lean`, namespace `Mathlab.Erdos700.Upstream`, under the
-names upstream would use.
+They are in `Challenge.lean` (statements) and `Solution.lean` (proofs), namespace `Erdos700`.
+The same statements, in namespace `Mathlab.Erdos700.Upstream` and under the names upstream
+would use, are in `Mathlab/Erdos700/Upstream.lean`.
 
 | Name | Statement |
 |---|---|
@@ -26,7 +39,7 @@ names upstream would use.
 | `erdos_700.variants.nine_mul_prime` | $f(9q) \in \{3, 9\}$ for primes $q > 9$ |
 | `erdos_700.variants.nine_mul_prime_eq_three_iff` | for primes $q > 9$: $f(9q) = 3 \iff 2q = 3^i + 1$ |
 
-The same file proves six more statements, about the set $L_d$. It contains the integers
+`Mathlab/Erdos700/Upstream.lean` also proves six more statements, about the set $L_d$. It contains the integers
 $m > d$ coprime to $d$ for which some prime $l \mid d$ and some $1 \le j < d$ have
 $v_l\binom{dm}{jm} < v_l(d)$.
 
@@ -39,7 +52,8 @@ $v_l\binom{dm}{jm} < v_l(d)$.
 | `L_nine` | an explicit description of $L_9$ |
 | `L_polynomial_growth` | polynomial growth of $\#(L_d \cap [1, x])$ for every other composite $d$ |
 
-There are also three small API tests for `L`. The exact statements are in the source.
+There are also three small API tests for `L`. The exact statements are in the source. These
+are not part of the Challenge.
 
 ## Build
 
@@ -49,12 +63,19 @@ lake build
 ```
 
 The build has no `sorry`, no `native_decide` and no `axiom` declarations. `#print axioms`
-on each of the twelve theorems prints only `propext`, `Classical.choice` and `Quot.sound`.
+on each of the six `Solution` theorems and the twelve `Upstream` theorems prints only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+The checks in the Palomar template (`scripts/check-lean-sources.py`,
+`scripts/validate-formalization.rb`, `scripts/verify-comparator.sh`, the last of which needs `bwrap`)
+are not copied into this repository.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
+| `Challenge.lean`, `Solution.lean`, `comparator.json` | the Palomar statement, proof and Comparator configuration |
+| `Mathlab/Erdos700/PadicCompat.lean` | a few `padicValNat` lemmas restated for the Mathlib v4.37.0 API |
 | `Mathlab/Erdos700/Upstream/Defs.lean` | `f`, `P`, `fSet` (verbatim from upstream) and `L` |
 | `Mathlab/Erdos700/Upstream.lean` | the twelve statements above, each derived from the results below |
 | `Mathlab/Erdos700/Classify*` | the reduction to $L_d$ and the classification of $L_d$ |

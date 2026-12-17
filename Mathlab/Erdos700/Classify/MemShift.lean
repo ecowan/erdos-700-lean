@@ -1,6 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.Shift
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.Shift
+
+@[expose] public section
 
 /-!
 # Membership in `L d` through a shifted witness
@@ -23,7 +27,7 @@ theorem mem_L_of_shift {l b r t m d : ℕ} (hl : l.Prime) (hd : d = l ^ b * r) (
     (htr : t < r) (hv : padicValNat l ((r * m).choose (t * m)) < padicValNat l d)
     (hdm : d < m) (hc : Nat.Coprime m d) : m ∈ L d := by
   have hpos : 0 < padicValNat l d := lt_of_le_of_lt (Nat.zero_le _) hv
-  have hld : l ∣ d := dvd_of_one_le_padicValNat hpos
+  have hld : l ∣ d := by rw [Nat.padicValNat_def] at hpos; exact dvd_of_one_le_multiplicity hpos
   have hlp : 0 < l ^ b := pow_pos hl.pos _
   have hr : 0 < r := by omega
   refine ⟨hdm, hc, l, hl, hld, l ^ b * t, ?_, ?_, ?_⟩

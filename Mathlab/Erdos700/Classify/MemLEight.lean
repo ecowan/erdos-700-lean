@@ -1,7 +1,12 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.AbsorbVal
-import Mathlab.Erdos700.EightQ.Values
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.AbsorbVal
+public import Mathlab.Erdos700.EightQ.Values
+
+@[expose] public section
 
 /-!
 # `L 8` as a binary digit-sum condition
@@ -25,7 +30,7 @@ theorem mem_L_eight_iff (m : ℕ) :
     m ∈ L 8 ↔ 8 < m ∧ Odd m ∧
       ((Nat.digits 2 m).sum < 3 ∨ (Nat.digits 2 (3 * m)).sum < 3) := by
   have hv8 : padicValNat 2 8 = 3 := by
-    rw [show (8 : ℕ) = 2 ^ 3 by norm_num, padicValNat.prime_pow]
+    rw [show (8 : ℕ) = 2 ^ 3 by norm_num, pv_prime_pow]
   have hcop : ∀ m : ℕ, Nat.Coprime m 8 ↔ Odd m := by
     intro m
     rw [show (8 : ℕ) = 2 ^ 3 by norm_num, Nat.coprime_pow_right_iff (by norm_num),

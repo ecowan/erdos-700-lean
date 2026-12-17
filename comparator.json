@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos700.erdos_700.variants.mul_prime_reduction",
+    "Erdos700.erdos_700.variants.four_mul_prime",
+    "Erdos700.erdos_700.variants.eight_mul_prime",
+    "Erdos700.erdos_700.variants.eight_mul_prime_eq_four_iff",
+    "Erdos700.erdos_700.variants.nine_mul_prime",
+    "Erdos700.erdos_700.variants.nine_mul_prime_eq_three_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

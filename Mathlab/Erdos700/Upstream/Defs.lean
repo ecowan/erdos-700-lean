@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Definitions copied from `FormalConjectures/ErdosProblems/700.lean`

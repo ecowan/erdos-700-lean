@@ -1,6 +1,11 @@
-import Mathlib
-import Mathlab.Erdos700.Classify
-import Mathlab.Erdos700.Upstream.Defs
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+public import Mathlab.Erdos700.Classify
+public import Mathlab.Erdos700.Upstream.Defs
+
+@[expose] public section
 
 /-!
 # Glue between `Mathlab/Erdos700/Classify.lean` and the upstream-style statements
@@ -68,7 +73,8 @@ theorem f_mul_prime_lt_iff {d q : ℕ} (hd : 2 ≤ d) (hq : q.Prime) (hdq : d < 
     have hlp : l.Prime := Nat.prime_of_mem_primeFactors hlmem
     refine ⟨hdq, (hq.coprime_iff_not_dvd.2 fun h => absurd (Nat.le_of_dvd (by omega) h) (by omega)), l, hlp, Nat.dvd_of_mem_primeFactors hlmem,
       j₀, hj₀.1, hjd, ?_⟩
-    rwa [Nat.factorization_def _ hlp, Nat.factorization_def _ hlp] at hl
+    rwa [Nat.factorization_def _ hlp, Nat.factorization_def _ hlp, ← Nat.padicValNat_def,
+      ← Nat.padicValNat_def] at hl
   · rintro ⟨-, -, l, hlp, -, j, hj1, hjd, hv⟩
     have := Fact.mk hlp
     have key : ∀ j', 1 ≤ j' → j' ≤ d / 2 →
@@ -84,8 +90,8 @@ theorem f_mul_prime_lt_iff {d q : ℕ} (hd : 2 ≤ d) (hq : q.Prime) (hdq : d < 
         exact Nat.gcd_eq_left_iff_dvd.1 hg
       have hC0 : (d * q).choose (j * q) ≠ 0 :=
         (Nat.choose_pos (Nat.mul_le_mul_right q hjd.le)).ne'
-      have := (padicValNat_dvd_iff_le hC0).1
-        ((pow_padicValNat_dvd (p := l) (n := d)).trans hdvd)
+      have := (pv_dvd_iff_le hC0).1
+        ((pv_pow_dvd (p := l) (n := d)).trans hdvd)
       omega
     by_cases hj : j ≤ d / 2
     · exact key j hj1 hj rfl

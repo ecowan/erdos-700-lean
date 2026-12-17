@@ -1,34 +1,39 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ.Values
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.Legendre
-import Mathlab.Erdos700.Classify.Shift
-import Mathlab.Erdos700.Classify.AbsorbVal
-import Mathlab.Erdos700.Classify.MemShift
-import Mathlab.Erdos700.Classify.GcdMulPrime
-import Mathlab.Erdos700.Classify.LPrime
-import Mathlab.Erdos700.Classify.LFour
-import Mathlab.Erdos700.Classify.MemLEight
-import Mathlab.Erdos700.Classify.EightDigits
-import Mathlab.Erdos700.Classify.MemLNine
-import Mathlab.Erdos700.Classify.NineDigits
-import Mathlab.Erdos700.Classify.Counting
-import Mathlab.Erdos700.Classify.CompositeCases
-import Mathlab.Erdos700.Classify.BlockCard
-import Mathlab.Erdos700.Classify.BlockLt
-import Mathlab.Erdos700.Classify.BlockGe
-import Mathlab.Erdos700.Classify.BlockMod
-import Mathlab.Erdos700.Classify.F16Carries
-import Mathlab.Erdos700.Classify.F27Carries
-import Mathlab.Erdos700.Classify.MidCard
-import Mathlab.Erdos700.Classify.MidBounds
-import Mathlab.Erdos700.Classify.MidCarry
-import Mathlab.Erdos700.Classify.SepCarry
-import Mathlab.Erdos700.Classify.SepSum
-import Mathlab.Erdos700.Classify.SepCoprime
-import Mathlab.Erdos700.Classify.SepCard
-import Mathlab.Erdos700.Classify.SepLt
-import Mathlab.Erdos700.Classify.SepGt
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+public import Mathlab.Erdos700.EightQ.Values
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.Legendre
+public import Mathlab.Erdos700.Classify.Shift
+public import Mathlab.Erdos700.Classify.AbsorbVal
+public import Mathlab.Erdos700.Classify.MemShift
+public import Mathlab.Erdos700.Classify.GcdMulPrime
+public import Mathlab.Erdos700.Classify.LPrime
+public import Mathlab.Erdos700.Classify.LFour
+public import Mathlab.Erdos700.Classify.MemLEight
+public import Mathlab.Erdos700.Classify.EightDigits
+public import Mathlab.Erdos700.Classify.MemLNine
+public import Mathlab.Erdos700.Classify.NineDigits
+public import Mathlab.Erdos700.Classify.Counting
+public import Mathlab.Erdos700.Classify.CompositeCases
+public import Mathlab.Erdos700.Classify.BlockCard
+public import Mathlab.Erdos700.Classify.BlockLt
+public import Mathlab.Erdos700.Classify.BlockGe
+public import Mathlab.Erdos700.Classify.BlockMod
+public import Mathlab.Erdos700.Classify.F16Carries
+public import Mathlab.Erdos700.Classify.F27Carries
+public import Mathlab.Erdos700.Classify.MidCard
+public import Mathlab.Erdos700.Classify.MidBounds
+public import Mathlab.Erdos700.Classify.MidCarry
+public import Mathlab.Erdos700.Classify.SepCarry
+public import Mathlab.Erdos700.Classify.SepSum
+public import Mathlab.Erdos700.Classify.SepCoprime
+public import Mathlab.Erdos700.Classify.SepCard
+public import Mathlab.Erdos700.Classify.SepLt
+public import Mathlab.Erdos700.Classify.SepGt
+
+@[expose] public section
 
 /-!
 # Glue between the leaf lemmas and the statements in `Mathlab/Erdos700/Classify.lean`
@@ -130,7 +135,7 @@ theorem hasFamily_not_primePow {l a r : ℕ} (hl : l.Prime) (ha : 1 ≤ a) (hr :
   rw [one_mul, hv]
   have hd : l ^ a * r ≠ 0 := by positivity
   have : l ^ a ∣ l ^ a * r := Dvd.intro _ rfl
-  have := (padicValNat_dvd_iff_le hd).1 this
+  have := (pv_dvd_iff_le hd).1 this
   omega
 
 /-- Step PC, base 2: `d = 2^a`, `a ≥ 4`. -/
@@ -169,7 +174,7 @@ theorem hasFamily_two_pow {a : ℕ} (ha : 4 ≤ a) : HasFamily (2 ^ a) := by
       omega
     refine mem_L_of_shift (b := a - 3) (r := 8) (t := 3) Nat.prime_two hd (by norm_num)
       (by norm_num) ?_ hgt ?_
-    · rw [hcar, padicValNat.prime_pow]
+    · rw [hcar, pv_prime_pow]
       omega
     · apply Nat.Coprime.pow_right
       rw [Nat.coprime_two_right, Nat.odd_iff]
@@ -215,7 +220,7 @@ theorem hasFamily_three_pow {a : ℕ} (ha : 3 ≤ a) : HasFamily (3 ^ a) := by
       omega
     refine mem_L_of_shift (b := a - 2) (r := 9) (t := 4) Nat.prime_three hd (by norm_num)
       (by norm_num) ?_ hgt ?_
-    · rw [hcar, padicValNat.prime_pow]
+    · rw [hcar, pv_prime_pow]
       omega
     · apply Nat.Coprime.pow_right
       apply Nat.Coprime.symm
@@ -247,7 +252,7 @@ theorem hasFamily_prime_pow {l a : ℕ} (hl : l.Prime) (h5 : 5 ≤ l) (ha : 2 �
     congr 1
     omega
   refine mem_L_of_shift (b := a - 1) (r := l) (t := 2) hl hd (by norm_num) (by omega) ?_ hgt ?_
-  · rw [hcar, padicValNat.prime_pow]
+  · rw [hcar, pv_prime_pow]
     omega
   · exact Nat.Coprime.pow_right _ ((hl.coprime_iff_not_dvd.2 hndvd).symm)
 

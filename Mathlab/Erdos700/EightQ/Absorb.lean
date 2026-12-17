@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Absorption: a divisor of `n` coprime to `k` divides `C(n,k)`

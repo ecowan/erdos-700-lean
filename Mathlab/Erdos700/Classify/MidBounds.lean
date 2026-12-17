@@ -1,5 +1,9 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Defs
+
+@[expose] public section
 
 /-!
 # The two-letter family: size of the members, and `l ∤ m`

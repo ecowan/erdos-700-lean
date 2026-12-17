@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Numbers prime to 3 with base-3 digit sum 2 are exactly `3^i + 1`

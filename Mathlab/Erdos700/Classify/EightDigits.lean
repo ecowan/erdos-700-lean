@@ -1,6 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ.DigitSumOdd
-import Mathlab.Erdos700.EightQ.DigitSumEqTwo
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.EightQ.DigitSumOdd
+public import Mathlab.Erdos700.EightQ.DigitSumEqTwo
+
+@[expose] public section
 
 /-!
 # Odd `m > 8` with `s₂(m) ≤ 2` or `s₂(3m) ≤ 2`

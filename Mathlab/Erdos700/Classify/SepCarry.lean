@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Separated powers: no carry in `m + (r-1)m`
@@ -103,7 +107,7 @@ theorem padicValNat_choose_separated {l r G : ℕ} (hl : l.Prime) (hlr : ¬ l �
   classical
   have : Fact l.Prime := ⟨hl⟩
   by_cases hr1 : r = 1
-  · subst hr1; simp
+  · subst hr1; rw [Nat.padicValNat_def]; simp
   have hG1 : 1 ≤ G := by
     by_contra h
     have : G = 0 := by omega
@@ -113,7 +117,7 @@ theorem padicValNat_choose_separated {l r G : ℕ} (hl : l.Prime) (hlr : ¬ l �
   obtain ⟨a, rfl⟩ : ∃ a, r = a + 1 := ⟨r - 1, by omega⟩
   have hmod := sep_mod (G := G) hl hlr (by omega) E hE
   have hle : ∑ e ∈ E, l ^ e ≤ (a + 1) * ∑ e ∈ E, l ^ e := Nat.le_mul_of_pos_left _ (by omega)
-  rw [padicValNat_choose hle (Nat.lt_succ_self _)]
+  rw [Nat.padicValNat_def, multiplicity_choose hle (Nat.lt_succ_self _)]
   rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
   intro i _
   have : (a + 1) * ∑ e ∈ E, l ^ e - ∑ e ∈ E, l ^ e = a * ∑ e ∈ E, l ^ e := by

@@ -1,5 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ.Absorb
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+public import Mathlab.Erdos700.EightQ.Absorb
+
+@[expose] public section
 
 /-!
 # Absorption as a valuation bound
@@ -21,7 +26,7 @@ theorem padicValNat_le_padicValNat_choose_mul {l d j m : ℕ} (hl : l.Prime) (hj
     padicValNat l d ≤ padicValNat l ((d * m).choose (j * m)) := by
   have := Fact.mk hl
   have hd0 : d ≠ 0 := by omega
-  have h1 : l ^ padicValNat l d ∣ d * m := Dvd.dvd.mul_right pow_padicValNat_dvd m
+  have h1 : l ^ padicValNat l d ∣ d * m := Dvd.dvd.mul_right pv_pow_dvd m
   have h2 : Nat.Coprime (l ^ padicValNat l d) (j * m) := by
     apply Nat.Coprime.pow_left
     rw [hl.coprime_iff_not_dvd]
@@ -30,6 +35,6 @@ theorem padicValNat_le_padicValNat_choose_mul {l d j m : ℕ} (hl : l.Prime) (hj
   have h3 := dvd_choose_of_dvd_of_coprime h1 h2
   have hne : (d * m).choose (j * m) ≠ 0 :=
     (Nat.choose_pos (Nat.mul_le_mul_right m hjd)).ne'
-  exact (padicValNat_dvd_iff_le hne).1 h3
+  exact (pv_dvd_iff_le hne).1 h3
 
 end Mathlab.Erdos700

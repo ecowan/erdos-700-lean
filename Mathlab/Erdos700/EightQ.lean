@@ -1,5 +1,9 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ.Values
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.EightQ.Values
+
+@[expose] public section
 
 /-!
 # Erdős Problem 700 (a), partial: `f(4q)` and `f(8q)` for primes `q`

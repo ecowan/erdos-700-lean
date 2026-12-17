@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+
+@[expose] public section
 
 /-!
 # Legendre/Kummer at `p = 2`, in subtraction-free form
@@ -29,10 +34,10 @@ theorem padicValNat_two_choose_add_digits {n k : ℕ} (h : k ≤ n) :
   have hmul : padicValNat 2 (Nat.factorial n) =
       padicValNat 2 (n.choose k) + padicValNat 2 (Nat.factorial k) + padicValNat 2 ((Nat.factorial (n - k))) := by
     rw [← Nat.choose_mul_factorial_mul_factorial h,
-      padicValNat.mul (mul_ne_zero hc hk) hnk, padicValNat.mul hc hk]
-  have h1 := sub_one_mul_padicValNat_factorial (p := 2) n
-  have h2 := sub_one_mul_padicValNat_factorial (p := 2) k
-  have h3 := sub_one_mul_padicValNat_factorial (p := 2) (n - k)
+      pv_mul (mul_ne_zero hc hk) hnk, pv_mul hc hk]
+  have h1 := pv_sub_one_mul_factorial (p := 2) n
+  have h2 := pv_sub_one_mul_factorial (p := 2) k
+  have h3 := pv_sub_one_mul_factorial (p := 2) (n - k)
   have d1 := Nat.digit_sum_le 2 n
   have d2 := Nat.digit_sum_le 2 k
   have d3 := Nat.digit_sum_le 2 (n - k)

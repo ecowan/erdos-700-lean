@@ -1,11 +1,15 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ.Absorb
-import Mathlab.Erdos700.EightQ.LucasMul
-import Mathlab.Erdos700.EightQ.Kummer2
-import Mathlab.Erdos700.EightQ.DigitSumDouble
-import Mathlab.Erdos700.EightQ.DigitSumOdd
-import Mathlab.Erdos700.EightQ.DigitSumEqTwo
-import Mathlab.Erdos700.EightQ.GcdTwoPow
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.EightQ.Absorb
+public import Mathlab.Erdos700.EightQ.LucasMul
+public import Mathlab.Erdos700.EightQ.Kummer2
+public import Mathlab.Erdos700.EightQ.DigitSumDouble
+public import Mathlab.Erdos700.EightQ.DigitSumOdd
+public import Mathlab.Erdos700.EightQ.DigitSumEqTwo
+public import Mathlab.Erdos700.EightQ.GcdTwoPow
+
+@[expose] public section
 
 /-!
 # The values `gcd(n, C(n,k))` for `n = 4q, 8q`

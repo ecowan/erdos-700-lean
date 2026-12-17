@@ -1,8 +1,12 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ
-import Mathlab.Erdos700.Families.FermatBridge
-import Mathlab.Erdos700.Families.WagstaffBridge
-import Mathlab.Erdos700.Families.Values
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.EightQ
+public import Mathlab.Erdos700.Families.FermatBridge
+public import Mathlab.Erdos700.Families.WagstaffBridge
+public import Mathlab.Erdos700.Families.Values
+
+@[expose] public section
 
 /-!
 # Erdős Problem 700 (a), partial: named families for `f(8q)`, and `f(9q)`, for primes `q`

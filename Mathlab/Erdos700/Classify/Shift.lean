@@ -1,5 +1,9 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Legendre
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Legendre
+
+@[expose] public section
 
 /-!
 # Shift invariance of the carry count

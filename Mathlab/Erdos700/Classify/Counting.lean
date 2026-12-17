@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # From `2^n` members below `B^(n+K)` to a polynomial lower bound

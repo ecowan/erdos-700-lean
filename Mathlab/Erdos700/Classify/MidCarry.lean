@@ -1,6 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.Legendre
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.Legendre
+
+@[expose] public section
 
 /-!
 # The two-letter family: exactly one carry in `2m + (l-2)m`

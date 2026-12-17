@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Fermat bridge: a prime `2^j + 1` with `j ≠ 0` has `j` a power of two

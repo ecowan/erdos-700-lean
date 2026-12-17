@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Wagstaff bridge: a prime `q > 3` with `3q = 2^j + 1` has `j` prime

@@ -1,8 +1,13 @@
-import Mathlib
-import Mathlab.Erdos700.Classify
-import Mathlab.Erdos700.Upstream.Glue
-import Mathlab.Erdos700.EightQ
-import Mathlab.Erdos700.Families
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+public import Mathlab.Erdos700.Classify
+public import Mathlab.Erdos700.Upstream.Glue
+public import Mathlab.Erdos700.EightQ
+public import Mathlab.Erdos700.Families
+
+@[expose] public section
 
 /-!
 # Bridge to `FormalConjectures/ErdosProblems/700.lean`
@@ -149,10 +154,10 @@ theorem nine_mem_L_eight : 9 ∈ L 8 := by
   have h : (8 * 9).choose (4 * 9) = 2 ^ 2 * 110628135069209194801 := by
     rw [show 8 * 9 = 72 from rfl, show 4 * 9 = 36 from rfl]; decide +kernel
   have h8 : padicValNat 2 8 = 3 := by
-    rw [show (8 : ℕ) = 2 ^ 3 from rfl]; exact padicValNat.prime_pow 3
+    rw [show (8 : ℕ) = 2 ^ 3 from rfl]; exact pv_prime_pow 3
   have hodd : padicValNat 2 110628135069209194801 = 0 :=
-    padicValNat.eq_zero_of_not_dvd (by norm_num)
-  rw [h, h8, padicValNat.mul (by norm_num) (by norm_num), hodd, padicValNat.prime_pow]
+    pv_eq_zero_of_not_dvd (by norm_num)
+  rw [h, h8, pv_mul (by norm_num) (by norm_num), hodd, pv_prime_pow]
   norm_num
 
 /-- `1` is not in $L_4$, since $1 \not> 4$. -/

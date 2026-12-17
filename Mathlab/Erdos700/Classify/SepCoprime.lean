@@ -1,5 +1,9 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Defs
+
+@[expose] public section
 
 /-!
 # `m(U) ≡ 1 (mod l r)`, hence coprime to `d = l^a r`

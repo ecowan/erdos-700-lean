@@ -1,7 +1,12 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.AbsorbVal
-import Mathlab.Erdos700.EightQ.Values
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.AbsorbVal
+public import Mathlab.Erdos700.EightQ.Values
+
+@[expose] public section
 
 /-!
 # `L 4 = ∅`
@@ -27,7 +32,7 @@ theorem L_four_eq_empty : L 4 = ∅ := by
     (hl.dvd_of_dvd_pow (n := 2) (by norm_num; exact hld))
   subst hl2
   have hv4 : padicValNat 2 4 = 2 := by
-    rw [show (4 : ℕ) = 2 ^ 2 by norm_num, padicValNat.prime_pow]
+    rw [show (4 : ℕ) = 2 ^ 2 by norm_num, pv_prime_pow]
   have hmo : ¬ 2 ∣ m := by
     intro h
     have := Nat.Coprime.coprime_dvd_left h hcop

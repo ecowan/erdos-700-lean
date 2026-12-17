@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Odd numbers with binary digit sum 2 are exactly `2^j + 1`

@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+
+@[expose] public section
 
 /-!
 # Legendre/Kummer at a general prime, subtraction-free
@@ -25,10 +30,10 @@ theorem sub_one_mul_padicValNat_choose_add_digits {p n k : ℕ} (hp : p.Prime) (
       padicValNat p (n.choose k) + padicValNat p (Nat.factorial k) +
         padicValNat p (Nat.factorial (n - k)) := by
     rw [← Nat.choose_mul_factorial_mul_factorial h,
-      padicValNat.mul (mul_ne_zero hc hk) hnk, padicValNat.mul hc hk]
-  have h1 := sub_one_mul_padicValNat_factorial (p := p) n
-  have h2 := sub_one_mul_padicValNat_factorial (p := p) k
-  have h3 := sub_one_mul_padicValNat_factorial (p := p) (n - k)
+      pv_mul (mul_ne_zero hc hk) hnk, pv_mul hc hk]
+  have h1 := pv_sub_one_mul_factorial (p := p) n
+  have h2 := pv_sub_one_mul_factorial (p := p) k
+  have h3 := pv_sub_one_mul_factorial (p := p) (n - k)
   have d1 := Nat.digit_sum_le p n
   have d2 := Nat.digit_sum_le p k
   have d3 := Nat.digit_sum_le p (n - k)

@@ -1,5 +1,9 @@
-import Mathlib
-import Mathlab.Erdos700.EightQ.LucasMul
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.EightQ.LucasMul
+
+@[expose] public section
 
 /-!
 # `gcd(dq, C(dq, jq)) = gcd(d, C(dq, jq))` for a prime `q > d`

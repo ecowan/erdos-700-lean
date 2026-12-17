@@ -1,6 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.Families.DigitSum3Even
-import Mathlab.Erdos700.Families.DigitSum3EqTwo
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Families.DigitSum3Even
+public import Mathlab.Erdos700.Families.DigitSum3EqTwo
+
+@[expose] public section
 
 /-!
 # `m > 9`, `3 ∤ m` with `s₃(2m) ≤ 3`

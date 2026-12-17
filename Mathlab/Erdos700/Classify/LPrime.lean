@@ -1,6 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.AbsorbVal
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.AbsorbVal
+
+@[expose] public section
 
 /-!
 # `L p = ∅` for `p` prime

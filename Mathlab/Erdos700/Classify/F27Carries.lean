@@ -1,6 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.Legendre
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.Legendre
+
+@[expose] public section
 
 /-!
 # The family `F_27`: exactly two carries in `4m + 5m` (base 3)

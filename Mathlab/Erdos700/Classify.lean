@@ -1,6 +1,10 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.Glue
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.Glue
+
+@[expose] public section
 
 /-!
 # Erdős Problem 700 (a): the sets `L_d` governing `f(dq)` for primes `q > d`

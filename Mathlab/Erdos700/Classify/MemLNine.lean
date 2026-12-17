@@ -1,7 +1,12 @@
-import Mathlib
-import Mathlab.Erdos700.Classify.Defs
-import Mathlab.Erdos700.Classify.AbsorbVal
-import Mathlab.Erdos700.Families.Values
+module
+
+public import Mathlib
+public import Mathlab.Erdos700.PadicCompat
+public import Mathlab.Erdos700.Classify.Defs
+public import Mathlab.Erdos700.Classify.AbsorbVal
+public import Mathlab.Erdos700.Families.Values
+
+@[expose] public section
 
 /-!
 # `L 9` as a ternary digit-sum condition
@@ -23,7 +28,7 @@ Proof sketch: `Nat.Coprime m 9 ↔ ¬ 3 ∣ m` (`9 = 3 ^ 2`, `Nat.Coprime.pow_ri
 theorem mem_L_nine_iff (m : ℕ) :
     m ∈ L 9 ↔ 9 < m ∧ ¬ 3 ∣ m ∧ (Nat.digits 3 (2 * m)).sum < 4 := by
   have hv9 : padicValNat 3 9 = 2 := by
-    rw [show (9 : ℕ) = 3 ^ 2 by norm_num, padicValNat.prime_pow]
+    rw [show (9 : ℕ) = 3 ^ 2 by norm_num, pv_prime_pow]
   have hcopiff : Nat.Coprime m 9 ↔ ¬ 3 ∣ m := by
     rw [show (9 : ℕ) = 3 ^ 2 by norm_num, Nat.coprime_pow_right_iff (by norm_num),
       Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd Nat.prime_three]

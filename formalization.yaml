@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 700: the gcd of n and its binomial coefficients for n = dq with q > d prime"
+  description: >-
+    Let f(n) be the minimum, over 1 < k <= n/2, of gcd(n, C(n,k)), as in Erdős Problem 700
+    (Erdős and Szekeres). This formalization proves exact results on f(n) for n = dq with q a
+    prime larger than d, the composite n whose largest prime factor P(n) satisfies P(n)^2 > n.
+    It proves the reduction f(dq) = min over 1 <= j <= d/2 of gcd(d, C(dq, jq)), obtained from
+    Lucas' theorem; that f(4q) = 4; that f(8q) is 4 or 8, and equals 4 exactly when q = 2^j + 1
+    or 3q = 2^j + 1; and that f(9q) is 3 or 9, and equals 3 exactly when 2q = 3^i + 1. The
+    advertised statements (Challenge.lean) are stated with f exactly as in
+    google-deepmind/formal-conjectures; the development also classifies the exceptional set
+    L_d for general d, which is not part of the compared statements.
+  authors:
+    - "TODO-AUTHOR"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TODO-AUTHOR"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11A05", "11A41"]
+
+sources:
+  - title: "Erdős Problem 700 (erdosproblems.com/700)"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/700"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/700"
+    relationship: other
+    note: "Source of the problem and of the definition of f. Erdős and Szekeres, Some number theoretic problems on binomial coefficients, Austral. Math. Soc. Gaz. (1978), 97-99. The theorems formalized here are results towards the problem, not a resolution of it."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Original results: exact values of f(dq) for q prime, q > d (proved here)"
+    type: original-proof
+    relationship: other
+    note: "The six compared theorems were proved in this repository. No systematic literature search for them has been made, so whether they are new is unknown. The reduction uses Lucas' theorem in essence in the same way as Cui and Yang (see below)."
+    author_endorsement: "n/a"
+  - title: "Lucas' theorem on binomial coefficients modulo a prime"
+    type: folklore
+    relationship: background
+    note: "Used for the reduction f(dq) = min_j gcd(d, C(dq, jq)): for q prime and q > d, q divides C(dq, k) unless q divides k. Mathlib formalizes it (Choose.choose_modEq_choose_mod_mul_choose_div_nat)."
+    author_endorsement: "n/a"
+  - title: "Kummer's theorem on the p-adic valuation of binomial coefficients"
+    type: folklore
+    relationship: background
+    note: "v_p(C(n,k)) is the number of carries when adding k and n - k in base p. Used for the cases d = 8 and d = 9 (bases 2 and 3)."
+    author_endorsement: "n/a"
+  - title: "The distribution of greatest common divisors of binomial coefficients and their upper indices"
+    authors:
+      - "Z. Cui"
+      - "Z. Yang"
+    id: "arXiv:2611.25794"
+    type: paper
+    location: "https://arxiv.org/abs/2611.25794"
+    relationship: background
+    note: "Uses the same Lucas-theorem reduction in essence (their Lemma 2.1 and Corollary 6.3). The Lean development here was not derived from their proofs."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/700.lean"
+    relationship: builds-on
+    note: "Prior formalization of Erdős Problem 700. The definition of f and the form of the six statements here are copied from the draft extension of that file (namespace Erdos700, theorems erdos_700.variants.*). formal-conjectures is on Lean and Mathlib v4.34.1 and this repository on v4.37.0; the statement text is identical."
+
+status:
+  scope: >-
+    Formalized and proved (no sorry): the six statements in Challenge.lean, all for the
+    function f of formal-conjectures. (1) f(dq) = inf of gcd(d, C(dq, jq)) over 1 <= j <= d/2, for
+    d >= 2 and q prime with q > d. (2) f(4q) = 4 for prime q > 4. (3) f(8q) is 4 or 8 for prime
+    q > 8. (4) For prime q > 8, f(8q) = 4 iff q = 2^j + 1 or 3q = 2^j + 1 for some j. (5)
+    f(9q) is 3 or 9 for prime q > 9. (6) For prime q > 9, f(9q) = 3 iff 2q = 3^i + 1 for some i.
+    Not formalized: any statement about f(n) for n that is not of the form dq with q prime and
+    q > d, and Erdős Problem 700 itself. The repository also proves, outside the Challenge,
+    a classification of the exceptional set L_d (Mathlab/Erdos700/Upstream.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude (Anthropic)"]
+      framework: "mathlab, a custom pipeline of Claude Code agents (status and literature, experiments, provers, referees, formalizer, repair agents)"
+      tool_setup: "AI agents wrote all of the Lean source and the informal arguments. Only the Lean compiler certifies the results; Lean, Lake and Mathlib at v4.37.0, with the Lean language server MCP tools."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "API-only"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "All Lean was written by AI agents and checked by the Lean compiler; the statements were checked for fidelity by independent AI referee agents working blind from the informal statement. A human selected the problem, directed the pipeline and prepared this submission. The formalization was ported from Lean v4.34.1 to v4.37.0 (module system, Mathlib's padicValNat to multiplicity refactor) with minimal changes."
+
+fidelity:
+  divergences: "none known. The definition f and the text of the six statements are verbatim from the formal-conjectures draft. The reduction requires q prime and q > d >= 2; this hypothesis is needed (f(24) = 3, but the right-hand side for d = 8, q = 3 is 4)."
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "independent AI referee agents (Claude)"
+  notes: "Statement fidelity was audited by independent AI referee agents. No human has reviewed the statements or the proofs yet. The Lean compiler checks the proofs; Comparator has not yet been run on this repository (the sandbox tool bwrap was unavailable in the preparation environment)."
+
+alignment:
+  namespace: "Erdos700"
+  statements:
+    - source: "Erdős Problem 700, reduction for n = dq (Lucas' theorem)"
+      lean: "Erdos700.erdos_700.variants.mul_prime_reduction"
+      module: "Solution"
+      status: proved
+      note: "For d >= 2 and q prime with q > d, f(dq) = min over 1 <= j <= d/2 of gcd(d, C(dq, jq)), with the minimum written as sInf of the set of such gcds (nonempty, so the sInf is the minimum). So only the indices k = jq matter. Every other k has q dividing C(dq, k)."
+    - source: "Erdős Problem 700, n = 4q"
+      lean: "Erdos700.erdos_700.variants.four_mul_prime"
+      module: "Solution"
+      status: proved
+      note: "f(4q) = 4 for every prime q > 4."
+    - source: "Erdős Problem 700, n = 8q"
+      lean: "Erdos700.erdos_700.variants.eight_mul_prime"
+      module: "Solution"
+      status: proved
+      note: "For prime q > 8, f(8q) is 4 or 8. Proof by Kummer's theorem in base 2."
+    - source: "Erdős Problem 700, n = 8q, which value"
+      lean: "Erdos700.erdos_700.variants.eight_mul_prime_eq_four_iff"
+      module: "Solution"
+      status: proved
+      note: "For prime q > 8, f(8q) = 4 iff q = 2^j + 1 or 3q = 2^j + 1 for some j. Together with the previous statement this decides f(8q)."
+    - source: "Erdős Problem 700, n = 9q"
+      lean: "Erdos700.erdos_700.variants.nine_mul_prime"
+      module: "Solution"
+      status: proved
+      note: "For prime q > 9, f(9q) is 3 or 9. Proof by Kummer's theorem in base 3."
+    - source: "Erdős Problem 700, n = 9q, which value"
+      lean: "Erdos700.erdos_700.variants.nine_mul_prime_eq_three_iff"
+      module: "Solution"
+      status: proved
+      note: "For prime q > 9, f(9q) = 3 iff 2q = 3^i + 1 for some i. Together with the previous statement this decides f(9q)."
+
+acknowledgements: "Lean 4 and Mathlib. google-deepmind/formal-conjectures for the statement of Erdős Problem 700. Thomas Bloom's erdosproblems.com. Claude (Anthropic) wrote the Lean."
