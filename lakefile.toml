@@ -1,0 +1,17 @@
+name = "mathlab"
+defaultTargets = ["Mathlab"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Pinned to the same Lean/Mathlib pair as google-deepmind/formal-conjectures,
+# so statements can be copied across without re-stating them.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "Mathlab"
