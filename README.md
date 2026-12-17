@@ -70,3 +70,7 @@ self-contained.
 The proofs were written by AI agents (Claude) working against the Lean compiler, in a
 pipeline where only Lean can certify a result. The theorem statements were checked by
 independent referees for fidelity to the intended mathematics.
+
+## License
+
+Apache License 2.0; see `LICENSE`. This is the same license as formal-conjectures.
