@@ -42,7 +42,7 @@ sources:
   - title: "Original results: exact values of f(dq) for q prime, q > d (proved here)"
     type: original-proof
     relationship: other
-    note: "The six compared theorems were proved in this repository. No systematic literature search for them has been made, so whether they are new is unknown. The reduction uses Lucas' theorem in essence in the same way as Cui and Yang (see below)."
+    note: "The six compared theorems are first stated and proved here. (1), the formula f(dq) = min over 1 <= j <= d/2 of gcd(d, C(dq, jq)) for d >= 2 and prime q > d, is not stated in Cui and Yang (arXiv:2611.25794) or in any other source found; it follows in a few lines from Lucas' theorem, whose use for C(dq, jq) appears in the proof of their Corollary 6.3 (see that source entry). (2)-(6), the exact values f(4q) = 4, f(8q) in {4, 8} with f(8q) = 4 iff q = 2^j + 1 or 3q = 2^j + 1, and f(9q) in {3, 9} with f(9q) = 3 iff 2q = 3^i + 1, are not stated in any source found, Cui and Yang included. Theorems (4) and (6) rest on two digit facts that OEIS comments record without proof: A263132 (Peter Bala, 2015: m with C(4m-1, m) odd are the numbers 2^n (2^(2k+1)+1)/3) and A073216 (Benoit Cloitre, 2004: n with 3 the largest power of 3 dividing C(3n, n)). No source found connects these to f or to Erdős Problem 700, and the proofs here do not use the OEIS. The literature search, made by AI agents in December 2026, read arXiv, erdosproblems.com/700 and its forum, and OEIS; it did not cover MathSciNet or zbMATH and is not exhaustive."
     author_endorsement: "n/a"
   - title: "Lucas' theorem on binomial coefficients modulo a prime"
     type: folklore
@@ -62,7 +62,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/2611.25794"
     relationship: background
-    note: "Uses the same Lucas-theorem reduction in essence (their Lemma 2.1 and Corollary 6.3). The Lean development here was not derived from their proofs."
+    note: "Background, not a source of the compared statements. Their Lemma 2.1 is a counting identity, S_d(x) = sum over 1 <= j <= d-1 of #{m <= x/d : gcd(dm, C(dm, jm)) = d}, whose proof shows that gcd(n, C(n, k)) = d >= 2 forces n = dm and k = jm. Their Corollary 6.3 states only the asymptotics sum over primes p <= x of A_d(dp) ~ (d-1) x / log x and the matching composite sum, where A_d(n) = #{0 <= k <= n : gcd(n, C(n, k)) = d}. Its proof uses Lucas' theorem, C(dp, jp) = C(d, j) (mod p) for prime p > d, and shows that gcd(dp, C(dp, jp)) = d for all 1 <= j < d except for O_d(x^(1-eta_d)) primes p <= x. Differences from theorem (1): they count indices k at which the gcd equals a given d, and never take the minimum over k or mention f or Erdős Problem 700; they do not state that q divides C(dq, k) when q does not divide k, which theorem (1) needs; and their result for prime p is asymptotic, with an exceptional set that is bounded but not identified. Theorem (1) is the exact formula for every prime q > d, and theorems (2)-(6) identify the exceptional primes for d = 4, 8 and 9 (none for d = 4). Their paper therefore implies f(dq) = d for all but O_d(x^(1-eta_d)) primes q <= x, but it does not establish theorem (1) or any of (2)-(6). The Lean development was not derived from their proofs."
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -106,7 +106,7 @@ review:
   status: "agent-reviewed"
   reviewers:
     - "independent AI referee agents (Claude)"
-  notes: "Statement fidelity was audited by independent AI referee agents. No human has reviewed the statements or the proofs yet. The Lean compiler checks the proofs; Comparator has not yet been run on this repository (the sandbox tool bwrap was unavailable in the preparation environment)."
+  notes: "Statement fidelity was audited by independent AI referee agents. No human has reviewed the statements or the proofs yet. The Lean compiler checks the proofs, and Palomar's mechanical verification, Comparator included, passed on commit 46f055d9f935494e8b84d4c35addf501fb5bc844, which has the same Lean files as this commit."
 
 alignment:
   namespace: "Erdos700"
