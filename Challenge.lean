@@ -36,12 +36,14 @@ noncomputable def f (n : ℕ) : ℕ :=
 
 /-- Let $d \ge 2$ and let $q > d$ be prime. Then
 $$f(dq) = \min_{1 \le j \le d/2} \gcd\Bigl(d, \binom{dq}{jq}\Bigr).$$
-So only the indices $k = jq$ matter for $n = dq$. By Lucas' theorem, every other $k$ has
-$q \mid \binom{dq}{k}$ and hence $\gcd(dq, \binom{dq}{k}) \ge q > d$: the last base-$q$
-digit of $dq$ is $0$ and that of $k$ is not. The Lucas congruence used by [CuYa26] is a different
-one: the proof of their Corollary 6.3 uses $\binom{dp}{jp} \equiv \binom{d}{j} \pmod p$ for
-primes $p > d$, the indices $k = jq$ here. [CuYa26] do not state the divisibility for $k$ not a
-multiple of $q$. (The proof of their Lemma 2.1 does not use Lucas' theorem.)
+So only the indices $k = jq$ matter for $n = dq$. If $q \nmid k$, then $q \mid \binom{dq}{k}$,
+because $k \binom{dq}{k} = dq \binom{dq-1}{k-1}$; hence $\gcd(dq, \binom{dq}{k}) \ge q > d$.
+If $k = jq$, Lucas' theorem gives $\binom{dq}{jq} \equiv \binom{d}{j} \pmod q$, and
+$q \nmid \binom{d}{j}$ because $q > d$, so $\gcd(dq, \binom{dq}{jq}) = \gcd(d, \binom{dq}{jq})$.
+The identity appears in the proof of [CuYa26, Lemma 2.1] and the congruence in the proof of
+[CuYa26, Corollary 6.3]. For $d$ prime the formula says $f(pq) = p$ (Erdős and Szekeres), which
+formal-conjectures proves as `erdos_700.variants.prime_mul` from the same two facts (deriving
+the first from Lucas' theorem). Neither source states the formula for composite $d$.
 
 The hypothesis $q > d$ is needed: $f(24) = 3$, but the right-hand side for $d = 8$, $q = 3$
 is $4$. -/
