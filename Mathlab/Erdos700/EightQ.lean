@@ -12,7 +12,8 @@ public import Mathlab.Erdos700.EightQ.Values
 
 Erdős and Szekeres [ErSz78] define `f(n) = min_{1 < k ≤ n/2} gcd(n, C(n,k))` and ask for a
 characterisation of the composite `n` with `f(n) = n / P(n)`, where `P(n)` is the largest
-prime factor of `n`. This file states the values of `f(4q)` and `f(8q)` for primes `q`:
+prime factor of `n` as on erdosproblems.com (the paper uses the largest prime-power divisor; for
+`n = dq` with `q > d` prime both equal `q`). This file states the values of `f(4q)` and `f(8q)` for primes `q`:
 
 * `f(4q) = 4` for every prime `q ≥ 5`;
 * `f(8q) ∈ {4, 8}` for every prime `q > 8`;

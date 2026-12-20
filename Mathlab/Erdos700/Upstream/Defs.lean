@@ -8,8 +8,8 @@ public import Mathlib
 # Definitions copied from `FormalConjectures/ErdosProblems/700.lean`
 
 `f`, `P` and `fSet` are upstream's definitions (commit `c115082`). `L` is the definition proposed
-in `research/erdos-700/upstream/700.lean`. The bodies and docstrings are verbatim; the
-`category`/`AMS` attributes on the three API lemmas are dropped.
+in `research/erdos-700/upstream/700.lean`. The bodies and docstrings are verbatim. Upstream's API lemmas
+(`f_eq`, `f_mem`, `f_le`) are not copied.
 -/
 
 namespace Mathlab.Erdos700.Upstream

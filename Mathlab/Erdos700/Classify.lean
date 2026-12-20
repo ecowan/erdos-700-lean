@@ -13,7 +13,8 @@ public import Mathlab.Erdos700.Classify.Glue
 
 Erdős and Szekeres [ErSz78] define `f(n) = min_{1 < k ≤ n/2} gcd(n, C(n,k))` and ask for a
 characterisation of the composite `n` with `f(n) = n / P(n)`, where `P(n)` is the largest
-prime factor of `n`. For `n = dq` with `q > d` prime, `f(dq) = min_{1 ≤ j ≤ d/2} gcd(d, C(dq, jq))`
+prime factor of `n` as on erdosproblems.com (the paper uses the largest prime-power divisor; for
+`n = dq` with `q > d` prime both equal `q`). For `n = dq` with `q > d` prime, `f(dq) = min_{1 ≤ j ≤ d/2} gcd(d, C(dq, jq))`
 (`reduction_general`), so `f(dq) < d` exactly when some prime `l ∣ d` and some `j` have
 `v_l(C(dq, jq)) < v_l(d)`. The set `L d` (defined in `Mathlab/Erdos700/Classify/Defs.lean`,
 unfolded by `mem_L_iff` below) collects the integers `m > d` coprime to `d` with that property:

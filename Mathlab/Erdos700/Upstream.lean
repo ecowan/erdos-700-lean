@@ -50,7 +50,7 @@ theorem erdos_700.variants.mul_prime_reduction (d q : ℕ) (hd : 2 ≤ d) (hq : 
   exact f_mul_prime_eq_sInf hd hq hdq
 
 /-- Let $d \ge 2$ and let $q > d$ be prime. Then $f(dq) \le d$. Erdős–Szekeres [ErSz78, (7)]
-state $f(n) \le n/Q(n)$ for composite $n$; their argument proves it when $n$ is not a prime power.
+state $f(n) \le n/Q(n)$ for composite $n$, where $Q(n)$ is the largest prime-power divisor of $n$; their argument proves it when $n$ is not a prime power.
 Here $Q(dq) = P(dq) = q$. -/
 theorem erdos_700.variants.mul_prime_le (d q : ℕ) (hd : 2 ≤ d) (hq : q.Prime) (hdq : d < q) :
     f (d * q) ≤ d := by

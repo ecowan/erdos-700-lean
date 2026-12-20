@@ -13,8 +13,8 @@ The repository pins **Lean v4.37.0 and Mathlib v4.37.0**. formal-conjectures is 
 Lean and Mathlib v4.34.1. From the public formal-conjectures file, the definition of `f` is
 copied here verbatim, and so (outside the Challenge, in `Mathlab/Erdos700/Upstream/Defs.lean`)
 are its auxiliary definitions `P` and `fSet`; nothing else is copied. That file also proves the case $d$ prime, $f(pq) = p$
-(`erdos_700.variants.prime_mul`, a result of Erdős and Szekeres), which the first theorem
-below extends to composite $d$ by the same argument. The six compared statements are not in that file: they were
+(`erdos_700.variants.prime_mul`, a result of Erdős and Szekeres), of which the first theorem
+below is the general form for composite $d$, proved by the same argument. The six compared statements are not in that file: they were
 written as part of this development, in an unpublished draft extension of it (prepared for a
 planned pull request), and the statements here have the same text as that draft. Since they
 use only `f` and Mathlib, they can be pasted into the upstream file unchanged. The newer toolchain is for submission to the [Palomar registry](https://github.com/PalomarRegistry),
@@ -98,8 +98,8 @@ self-contained.
 The proofs were written by AI agents (Claude) working against the Lean compiler, in a
 pipeline where only Lean can certify a result. The theorem statements were checked
 for fidelity to the intended mathematics by independent AI referee agents (Claude). No human has
-yet reviewed the statements or the proofs. A human selected the problem, directed the pipeline
-and prepared this submission.
+yet reviewed the statements or the proofs. AI agents also drafted this README, the metadata and the literature
+account. A human selected the problem, directed the pipeline, and reviewed and submitted the result.
 
 ## License
 
