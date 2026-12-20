@@ -22,8 +22,10 @@ The function `f` is written inline in each statement, exactly as in formal-conje
 (`Erdos700.f` in `FormalConjectures/ErdosProblems/700.lean`): it is the `sInf` of a set of
 natural numbers, hence `0` when the range of `k` is empty.
 
-The reduction to the multiples `k = jq` (via `k * C(n,k) = n * C(n-1,k-1)` and Lucas' theorem)
-is from Cui–Yang, arXiv:2611.25794.
+The two devices used to reduce to the multiples `k = jq`, the identity
+`k * C(n,k) = n * C(n-1,k-1)` and the Lucas congruence `C(dq, jq) ≡ C(d, j) (mod q)`, appear in
+the proofs of Cui–Yang, arXiv:2611.25794, Lemma 2.1 and Corollary 6.3; the reduction of `f(dq)`
+itself is not stated there.
 
 *References:*
  * [ErSz78] Erdős, P. and Szekeres, G., _Some number theoretic problems on binomial

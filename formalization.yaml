@@ -39,6 +39,16 @@ sources:
     note: "Source of the problem and of the definition of f. Erdős and Szekeres, Some number theoretic problems on binomial coefficients, Austral. Math. Soc. Gaz. (1978), 97-99. The theorems formalized here are results towards the problem, not a resolution of it."
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Some number theoretic problems on binomial coefficients"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    type: paper
+    location: "Austral. Math. Soc. Gaz. (1978), 97-99"
+    relationship: background
+    note: "The paper that poses Erdős Problem 700. It records f(pq) = p for primes p < q, the case d prime of theorem (1); theorem (1) extends that case to composite d. Not inspected directly for this submission (its host was unreachable); its content is taken from erdosproblems.com/700 and formal-conjectures."
+    license: "unknown"
+    author_endorsement: "not-contacted"
   - title: "Original results: exact values of f(dq) for q prime, q > d (proved here)"
     type: original-proof
     relationship: other
@@ -69,7 +79,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/700.lean"
     relationship: builds-on
-    note: "Prior formalization of Erdős Problem 700. The definition of f is copied verbatim from the public formal-conjectures file. That file also proves the case d prime of theorem (1), f(pq) = p for primes p < q (erdos_700.variants.prime_mul, a result of Erdős and Szekeres), via the lemma prime_dvd_of_not_dvd_choose and Lucas' theorem; theorem (1) extends that argument to composite d. Nothing else is copied from it. The six statements were written as part of this same development, in a draft extension of that file (namespace Erdos700, theorems erdos_700.variants.*) prepared for a planned pull request to formal-conjectures; that draft has not been made public and is not an earlier presentation of the results. Challenge.lean states them with the same text. formal-conjectures is on Lean and Mathlib v4.34.1 and this repository on v4.37.0; the statement text here is identical to that of the draft."
+    note: "Prior formalization of Erdős Problem 700. The definition of f is copied verbatim from the public formal-conjectures file. That file also proves the case d prime of theorem (1), f(pq) = p for primes p < q (erdos_700.variants.prime_mul, a result of Erdős and Szekeres), via the lemma prime_dvd_of_not_dvd_choose and Lucas' theorem; theorem (1) extends that argument to composite d. Its auxiliary definitions P and fSet are also copied verbatim, into Mathlab/Erdos700/Upstream/Defs.lean, outside the Challenge; nothing else is copied from it. The six statements were written as part of this same development, in a draft extension of that file (namespace Erdos700, theorems erdos_700.variants.*) prepared for a planned pull request to formal-conjectures; that draft has not been made public and is not an earlier presentation of the results. Challenge.lean states them with the same text. formal-conjectures is on Lean and Mathlib v4.34.1 and this repository on v4.37.0; the statement text here is identical to that of the draft."
 
 status:
   scope: >-
@@ -100,13 +110,13 @@ automation:
   notes: "All Lean was written by AI agents and checked by the Lean compiler; the statements were checked for fidelity by independent AI referee agents working blind from the informal statement. A human selected the problem, directed the pipeline and prepared this submission. The formalization was ported from Lean v4.34.1 to v4.37.0 (module system, Mathlib's padicValNat to multiplicity refactor) with minimal changes."
 
 fidelity:
-  divergences: "none known. The definition f is verbatim from the public formal-conjectures file; the text of the six statements is verbatim from the unpublished formal-conjectures draft extension described under related_formalizations. The reduction requires q prime and q > d >= 2; this hypothesis is needed (f(24) = 3, but the right-hand side for d = 8, q = 3 is 4)."
+  divergences: "none known. The definition f is verbatim from the public formal-conjectures file; the text of the six statements is verbatim from the unpublished formal-conjectures draft extension described under related_formalizations. The reduction requires q prime and q > d >= 2; q > d is needed (f(24) = 3, but the right-hand side for d = 8, q = 3 is 4), and d >= 2 is needed (for d = 1 the minimum on the right is over an empty range)."
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "independent AI referee agents (Claude)"
-  notes: "Statement fidelity was audited by independent AI referee agents. No human has reviewed the statements or the proofs yet. The Lean compiler checks the proofs, and Palomar's mechanical verification, Comparator included, passed on commits 46f055d9f935494e8b84d4c35addf501fb5bc844 and 117fcacec91f671cbabc3a84407d4dd7e78db75e. Since then the Lean files have changed only in docstrings (the proof remark on mul_prime_reduction)."
+  notes: "Statement fidelity was audited by independent AI referee agents. No human has reviewed the statements or the proofs yet. The Lean compiler checks the proofs, and Palomar's mechanical verification, Comparator included, passed on commits 46f055d9f935494e8b84d4c35addf501fb5bc844 and 117fcacec91f671cbabc3a84407d4dd7e78db75e. Since then the Lean files have changed only in documentation: the proof remark on mul_prime_reduction and the module documentation of Mathlab/Erdos700/EightQ.lean."
 
 alignment:
   namespace: "Erdos700"

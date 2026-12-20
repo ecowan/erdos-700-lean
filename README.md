@@ -10,8 +10,9 @@ with $q > d$ a prime, the composite $n$ with $P(n)^2 > n$, where $P(n)$ is the l
 factor.
 
 The repository pins **Lean v4.37.0 and Mathlib v4.37.0**. formal-conjectures is on
-Lean and Mathlib v4.34.1. From the public formal-conjectures file, only the definition of `f`
-is copied here, verbatim. That file also proves the case $d$ prime, $f(pq) = p$
+Lean and Mathlib v4.34.1. From the public formal-conjectures file, the definition of `f` is
+copied here verbatim, and so (outside the Challenge, in `Mathlab/Erdos700/Upstream/Defs.lean`)
+are its auxiliary definitions `P` and `fSet`; nothing else is copied. That file also proves the case $d$ prime, $f(pq) = p$
 (`erdos_700.variants.prime_mul`, a result of Erdős and Szekeres), which the first theorem
 below extends to composite $d$ by the same argument. The six compared statements are not in that file: they were
 written as part of this development, in an unpublished draft extension of it (prepared for a
