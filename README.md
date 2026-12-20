@@ -1,6 +1,7 @@
 # erdos-700-lean
 
-Lean 4 proofs of results on [Erdős Problem #700](https://www.erdosproblems.com/700), stated as in
+Lean 4 proofs of results on [Erdős Problem #700](https://www.erdosproblems.com/700), stated with
+the definition of $f$ from
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
 (`FormalConjectures/ErdosProblems/700.lean`).
 
@@ -9,9 +10,11 @@ with $q > d$ a prime, the composite $n$ with $P(n)^2 > n$, where $P(n)$ is the l
 factor.
 
 The repository pins **Lean v4.37.0 and Mathlib v4.37.0**. formal-conjectures is on
-Lean and Mathlib v4.34.1; the statement text here is identical to the text there, and `f` is
-copied verbatim from upstream, so every statement below can be pasted into upstream's file
-unchanged. The newer toolchain is for submission to the [Palomar registry](https://github.com/PalomarRegistry),
+Lean and Mathlib v4.34.1. The public formal-conjectures file supplied only the definition of
+`f`, which is copied here verbatim. The six compared statements are not in that file: they were
+written as part of this development, in an unpublished draft extension of it (prepared for a
+planned pull request), and the statements here have the same text as that draft. Since they
+use only `f` and Mathlib, they can be pasted into the upstream file unchanged. The newer toolchain is for submission to the [Palomar registry](https://github.com/PalomarRegistry),
 which needs Lean v4.35.0-rc2 or later. Every `.lean` file uses Lean's module system.
 
 ## Palomar submission
