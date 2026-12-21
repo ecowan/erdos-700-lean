@@ -62,7 +62,7 @@ sources:
   - title: "Kummer's theorem on the p-adic valuation of binomial coefficients"
     type: folklore
     relationship: background
-    note: "v_p(C(n,k)) is the number of carries when adding k and n - k in base p. Used for the cases d = 8 and d = 9 (bases 2 and 3)."
+    note: "v_p(C(n,k)) is the number of carries when adding k and n - k in base p. Used for the cases d = 4, 8 and 9 (bases 2 and 3)."
     author_endorsement: "n/a"
   - title: "The distribution of greatest common divisors of binomial coefficients and their upper indices"
     authors:
@@ -80,7 +80,7 @@ sources:
     authors:
       - "Yi Yu"
     id: "doi:10.5281/zenodo.24733426"
-    type: preprint
+    type: paper
     location: "https://doi.org/10.5281/zenodo.24733426"
     relationship: other
     note: "Zenodo preprint, 2026-12-01; produced by AI models, AI-reviewed, not formalized, no human peer review (as stated in the record). It proves that for a set of primes p of relative density one, f(mp) = m for every 2 <= m <= exp(sqrt(log p)/20); in particular (as it notes for m = 4) f(4p) = 4 for a density-one set of primes, which theorem (2) here proves for every prime p > 4. Its proof uses the same two steps as theorem (1): the identity k C(mp, k) = mp C(mp-1, k-1) for p not dividing k, and the multiples k = jp; it shows m | C(mp, jp) for almost all p rather than giving the exact formula. It does not state theorem (1) for all primes q > d, or any of theorems (2)-(6) for all primes, and it says the fixed-m density-one statement is folklore from Kummer's theorem. Recorded as other rather than background because it contains this density-one case of theorem (2). Found after the first search; the Lean development was not derived from it."
@@ -90,7 +90,7 @@ sources:
     authors:
       - "Yi Yu"
     id: "doi:10.5281/zenodo.24766503"
-    type: preprint
+    type: paper
     location: "https://doi.org/10.5281/zenodo.24766503"
     relationship: background
     note: "Zenodo preprint, 2026-12-03; AI-produced, no human peer review (as stated in the record). In the prime-power formulation f(n) = n/Q(n), it proves f(mq^b) = m for fixed pairs (m, q) with q prime not dividing m, for exponents b in a union of arithmetic progressions of almost full density. It concerns n = mq^b with b varying and q not necessarily larger than m, and states none of the six theorems here."
