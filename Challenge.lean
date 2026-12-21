@@ -43,7 +43,9 @@ $q \nmid \binom{d}{j}$ because $q > d$, so $\gcd(dq, \binom{dq}{jq}) = \gcd(d, \
 The identity appears in the proof of [CuYa26, Lemma 2.1] and the congruence in the proof of
 [CuYa26, Corollary 6.3]. For $d$ prime the formula says $f(pq) = p$ (Erdős and Szekeres), which
 formal-conjectures proves as `erdos_700.variants.prime_mul` from the same two facts (deriving
-the first from Lucas' theorem). Neither source states the formula for composite $d$.
+the first from Lucas' theorem). Neither of those states the formula for composite $d$; it
+appears, with the same proof, in the proof of Theorem 1 of [Agu26] (J. Agustin, Zenodo,
+[doi:10.5281/zenodo.25118987](https://doi.org/10.5281/zenodo.25118987), 2026).
 
 The hypothesis $q > d$ is needed: $f(24) = 3$, but the right-hand side for $d = 8$, $q = 3$
 is $4$. -/
@@ -53,7 +55,7 @@ theorem erdos_700.variants.mul_prime_reduction (d q : ℕ) (hd : 2 ≤ d) (hq : 
   sorry
 
 /-- $f(4q) = 4$ for every prime $q > 4$. Since $P(4q) = q$, every such $4q$ satisfies
-$f(n) = n/P(n)$. -/
+$f(n) = n/P(n)$. This is also proved in [Agu26] (remark on trivial cofactors). -/
 theorem erdos_700.variants.four_mul_prime (q : ℕ) (hq : q.Prime) (hq4 : 4 < q) :
     f (4 * q) = 4 := by
   sorry
