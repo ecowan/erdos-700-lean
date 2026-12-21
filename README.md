@@ -99,7 +99,7 @@ The proofs were written by AI agents (Claude) working against the Lean compiler,
 pipeline where only Lean can certify a result. The theorem statements were checked
 for fidelity to the intended mathematics by independent AI referee agents (Claude). No human has
 yet reviewed the statements or the proofs. AI agents also drafted this README, the metadata and the literature
-account. A human selected the problem, directed the pipeline, and reviewed and submitted the result.
+account. A human selected the problem, directed the pipeline, and submitted the result.
 
 ## License
 
