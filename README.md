@@ -10,12 +10,12 @@ with $q > d$ a prime, the composite $n$ with $P(n)^2 > n$, where $P(n)$ is the l
 factor.
 
 The repository pins **Lean v4.37.0 and Mathlib v4.37.0**. formal-conjectures is on
-Lean and Mathlib v4.34.1. From the public formal-conjectures file, the definition of `f` is
+Lean and Mathlib v4.35.0. From the public formal-conjectures file, the definition of `f` is
 copied here verbatim, and so (outside the Challenge, in `Mathlab/Erdos700/Upstream/Defs.lean`)
 are its auxiliary definitions `P` and `fSet`; nothing else is copied. That file also proves the case $d$ prime, $f(pq) = p$
 (`erdos_700.variants.prime_mul`, a result of Erdős and Szekeres), of which the first theorem
 below is the general form for composite $d$, proved by the same argument. The six compared statements are not in that file: they were
-written as part of this development, in an unpublished draft extension of it (prepared for a
+written as part of this development, in a draft extension of it (prepared for a
 planned pull request), and the statements here have the same text as that draft. Since they
 use only `f` and Mathlib, they can be pasted into the upstream file unchanged. The newer toolchain is for submission to the [Palomar registry](https://github.com/PalomarRegistry),
 which needs Lean v4.35.0-rc2 or later. Every `.lean` file uses Lean's module system.
@@ -60,6 +60,20 @@ $v_l\binom{dm}{jm} < v_l(d)$.
 
 There are also three small API tests for `L`. The exact statements are in the source. These
 are not part of the Challenge.
+
+## Prior work
+
+* (1), the reduction for $f(dq)$: known. For $d$ prime it is due to Erdős and Szekeres; for general
+  $d$ it is in J. Agustin, [doi:10.5281/zenodo.25118987](https://doi.org/10.5281/zenodo.25118987),
+  proof of Theorem 1.
+* (2), $f(4q) = 4$: known, in Agustin's preprint and in Y. Onishi, *Equality in a binomial gcd bound
+  of Erdős and Szekeres* (preprint, 2026-11-20,
+  [yoshiyoyoyo44/erdos700](https://github.com/yoshiyoyoyo44/erdos700)), Theorem 5.2.
+* (3) and (4), $f(8q)$: known, Proposition 5.1 of Onishi's preprint, which also has a Lean proof.
+* (5) and (6), $f(9q)$: as far as we know, first presented here. Special cases are known; see
+  `formalization.yaml`, which has the full account.
+
+The proofs here were developed independently of both preprints.
 
 ## Build
 
